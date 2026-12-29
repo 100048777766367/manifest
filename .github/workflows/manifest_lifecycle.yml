@@ -1,20 +1,57 @@
 name: Manifest Lifecycle
+
 on:
   push:
     branches: [ main ]
+  workflow_dispatch:
+    inputs:
+      target_repo:
+        description: 'Tên repo mục tiêu cần kiểm định (mặc định: retina)'
+        required: false
+        default: 'retina'
   schedule:
-    - cron: '30 */4 * * *'
+    - cron: '14 */4 * * *'
+
 permissions:
   contents: write
+
+concurrency:
+  group: factory-manifest-sync
+  cancel-in-progress: false
+
 jobs:
   run-node:
     runs-on: ubuntu-latest
     steps:
-      - name: Kéo mã nguồn
-        run: git clone --depth 1 https://github.com/${{ github.repository }}.git .
+      - name: Kéo mã nguồn trạm manifest
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+
       - name: Thiết lập Python 3.14
         uses: actions/setup-python@v7
         with:
           python-version: '3.14'
-      - name: Chạy động cơ
+
+      - name: Vận hành động cơ manifest v2.0
+        env:
+          REPO_OWNER: ${{ github.repository_owner }}
+          TARGET_REPO: ${{ github.event.inputs.target_repo || 'retina' }}
         run: python -B manifest_engine.py
+
+      - name: Lưu báo cáo thực chứng & sóng giao cảm lên Git
+        run: |
+          git config --global user.name "Bodhi-Manifest-Bot"
+          git config --global user.email "bot@manifest.bodhi"
+          git remote set-url origin https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git
+          TARGET_BRANCH=$(git rev-parse --abbrev-ref HEAD)
+          [ "$TARGET_BRANCH" = "HEAD" ] || [ -z "$TARGET_BRANCH" ] && TARGET_BRANCH="main"
+          git fetch origin "$TARGET_BRANCH"
+          git reset origin/"$TARGET_BRANCH"
+          git add synapses/ synapse_forward.json README.md 2>/dev/null || true
+          if ! git diff --staged --quiet; then
+            git commit -m "📋 [Manifest v2.0] Định mức BOM & Xuất SBOM thực [skip ci]"
+            git push origin "HEAD:$TARGET_BRANCH"
+          else
+            echo "Trạm manifest ổn định, không có biến thiên mới."
+          fi
