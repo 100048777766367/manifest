@@ -1,0 +1,37 @@
+{
+  "bomFormat": "CycloneDX-lite-Bodhi",
+  "specVersion": "1.5-lite",
+  "bom_complete": false,
+  "bom_score_pct": 62.5,
+  "bom_missing": [
+    "contract.json",
+    "synapses/state.json",
+    ".gitignore"
+  ],
+  "total_files": 13,
+  "components": {
+    "docker_base_images": [
+      "python:3.14-slim"
+    ],
+    "github_actions": [
+      "actions/checkout@v7",
+      "actions/setup-python@v7"
+    ],
+    "python_third_party_imports": [],
+    "python_stdlib_imports": [
+      "json",
+      "os",
+      "random",
+      "subprocess",
+      "time",
+      "urllib"
+    ],
+    "declared_requirements": []
+  },
+  "zero_external_python_deps": true,
+  "target_repo": "retina",
+  "commit_sha": "19c15ba",
+  "epoch": 1,
+  "updated_utc": "2026-12-29 00:52 UTC",
+  "quantum_cid": "caf8853e21f70206d08688d672decb02c946cbe005d6c98378e2ddfb91a70974c29530aa8c34b3f8c420e4a309c64da2b1e7d9198594556c4fc45d9ee86f99c4"
+}
