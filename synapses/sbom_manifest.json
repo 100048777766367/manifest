@@ -30,8 +30,8 @@
   },
   "zero_external_python_deps": true,
   "target_repo": "retina",
-  "commit_sha": "19c15ba",
-  "epoch": 1,
-  "updated_utc": "2026-12-29 00:52 UTC",
-  "quantum_cid": "caf8853e21f70206d08688d672decb02c946cbe005d6c98378e2ddfb91a70974c29530aa8c34b3f8c420e4a309c64da2b1e7d9198594556c4fc45d9ee86f99c4"
+  "commit_sha": "4730764",
+  "epoch": 2,
+  "updated_utc": "2026-12-29 12:34 UTC",
+  "quantum_cid": "0f65a6fc144a041c1e440701c32a099d465ce052178d0d9c74cab0cd8921df8a53aaa0f66e707d2d83199e0052e434ac7f615dfb72952a64b62f36590d57aa52"
 }
