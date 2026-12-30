@@ -1,7 +1,7 @@
 # 📋 BODHI MANIFEST v2.0 — ĐỊNH MỨC BOM & BẢNG PHỤ THUỘC SBOM THỰC
 
-> **Hợp đồng:** `bodhi.manifest.v2` | **Kỷ nguyên:** `#4` | **Cập nhật:** `2026-12-30 06:30 UTC`
-> **Repo kiểm định:** [`100048777766367/retina`](https://github.com/100048777766367/retina) (`@72333bd`)
+> **Hợp đồng:** `bodhi.manifest.v2` | **Kỷ nguyên:** `#5` | **Cập nhật:** `2026-12-30 16:06 UTC`
+> **Repo kiểm định:** [`100048777766367/retina`](https://github.com/100048777766367/retina) (`@4622950`)
 
 | Hạng Mục SBOM / BOM | Kết Quả Thực |
 | :--- | :--- |
