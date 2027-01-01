@@ -1,10 +1,10 @@
 {
     "contract": "bodhi.manifest.v2",
     "identity": "100048777766367/manifest",
-    "epoch": 8,
-    "timestamp": 1798734373,
+    "epoch": 9,
+    "timestamp": 1798766718,
     "target_repo": "retina",
     "bom_score_pct": 62.5,
     "zero_ext_deps": true,
-    "cid": "07525390eb291322f8bef8d714fcd61f6e5b83dc4aa2349e27ecd84f1a94901b3c05ad4aee57c8e61bc0dac250ad9cd06708e0a96a91bb087f019f6c2392057a"
+    "cid": "4611c23b40d746974729c7761559626451e634a53afc3b8860e8b6fd8d0d69dc49d5cf2fc51167f964aed1e5f19f2c0dcf1cf3e7e2f394829fed89739e200380"
 }
